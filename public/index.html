@@ -678,6 +678,20 @@ footer ul a{display:inline-block;padding:7px 0}
 .faq-uf{margin:16px 0 0;font-size:14.5px}
 .card h3 a{color:inherit;text-decoration:none}
 .card h3 a:hover{text-decoration:underline}
+
+/* ===== termo, selo forte ===== */
+.chip.forte{background:var(--ok);color:#fff;border-color:transparent}
+.check.termo{background:#fff8e1;border:1.5px solid #f0c75a;border-radius:8px;padding:10px 12px}
+.check.termo b{display:block}
+.check.termo span{color:var(--ink)}
+
+/* ===== ajustes da auditoria (alvos de toque, busca compartilhável) ===== */
+.share-busca{display:inline-flex;align-items:center;min-height:36px;padding:6px 12px;border-radius:999px;background:#111;color:var(--yellow);font-weight:700;font-size:13px;text-decoration:none}
+.card h3 a{display:inline-block;padding:10px 0;margin:-10px 0}
+footer ul a{padding:12px 0}
+.faq-uf a{display:inline-block;padding:12px 2px}
+nav .logo,nav .btn{min-height:44px}
+.calc input[type=range]{height:44px}
 </style>
 </head>
 <body>
@@ -957,13 +971,21 @@ footer ul a{display:inline-block;padding:7px 0}
         <div class="f"><label for="cor">Cor</label><input id="cor" placeholder="Prata"></div>
       </fieldset>
       <fieldset>
-        <legend>Fotos</legend>
+        <legend>Valores</legend>
+        <div class="f"><label for="preco">Valor para a loja *</label><input id="preco" inputmode="numeric" required placeholder="R$ 0"></div>
+        <div class="f"><label for="fipe">Tabela FIPE</label><input id="fipe" inputmode="numeric" placeholder="R$ 0"></div>
+        <div class="fipe-calc" id="fipeCalc"></div>
+        <div class="margem" id="margemBox" hidden role="status"></div>
+        <div class="vitrine-preco" id="precoVitrine" hidden></div>
+      </fieldset>
+      <fieldset>
+        <legend id="fotosLeg">Fotos *</legend>
         <div class="f full">
           <label class="drop" for="fotoInput" id="fotoDrop">
             <input id="fotoInput" type="file" accept="image/*" multiple>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h2l1.5-2h7L17 6h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/></svg>
             <b>Adicionar fotos</b>
-            <span>Até 10 fotos. A primeira é a capa. Toque para escolher ou arraste para cá.</span>
+            <span>Pelo menos 1 e até 10 fotos. A primeira é a capa. Toque para escolher ou arraste para cá.</span>
           </label>
           <div class="fotos" id="fotosBox"></div>
           <span class="hint" id="fotoMsg" style="margin:0"></span>
@@ -977,14 +999,6 @@ footer ul a{display:inline-block;padding:7px 0}
         <div class="f"><label for="leilao">Leilão</label><select id="leilao"><option value="">Não informado</option><option value="nao">Sem passagem por leilão</option><option value="sim">Tem passagem por leilão</option></select></div>
         <div class="f"><label for="sinistro">Sinistro</label><select id="sinistro"><option value="">Não informado</option><option value="nao">Sem sinistro</option><option value="pequena">Sinistro de pequena monta</option><option value="media">Sinistro de média monta (recuperado)</option></select></div>
         <div class="f full"><label for="cautelar">Laudo cautelar</label><select id="cautelar"><option value="">Não informado</option><option value="aprovada">Aprovado</option><option value="apontamento">Aprovado com apontamento</option><option value="reprovada">Reprovado</option><option value="nao">Não tem laudo</option></select></div>
-      </fieldset>
-      <fieldset>
-        <legend>Valores</legend>
-        <div class="f"><label for="preco">Valor para a loja *</label><input id="preco" inputmode="numeric" required placeholder="R$ 0"></div>
-        <div class="f"><label for="fipe">Tabela FIPE</label><input id="fipe" inputmode="numeric" placeholder="R$ 0"></div>
-        <div class="fipe-calc" id="fipeCalc"></div>
-        <div class="margem" id="margemBox" hidden role="status"></div>
-        <div class="vitrine-preco" id="precoVitrine" hidden></div>
         <div class="f full"><label for="obs">Observações</label><textarea id="obs" placeholder="Laudo, lataria, documentação, aceita troca…"></textarea></div>
       </fieldset>
       <div class="btns">
@@ -1143,8 +1157,9 @@ footer ul a{display:inline-block;padding:7px 0}
         </div>
       </section>
       <section class="form">
-        <h2>IA nas fotos (borrar placa e marca da loja)</h2>
+        <h2>Fotos dos anúncios</h2>
         <span class="hint" style="margin:0">Ao enviar a foto, a IA acha a placa (Plate Recognizer) e os textos e logos (Google Vision) e borra antes de salvar. Pode usar só uma das duas. O lojista sempre pode conferir e borrar outra parte à mão.</span>
+        <label class="check"><input type="checkbox" id="cfExigeFoto"> <span>Exigir pelo menos 1 foto para anunciar</span></label>
         <label class="check"><input type="checkbox" id="ciAtivo"> <span>Ligar a IA nas fotos</span></label>
         <div class="f"><label for="ciPlate">Token do Plate Recognizer</label><input id="ciPlate" type="password" autocomplete="off" placeholder="Não cadastrado"><span class="hint" style="margin:0">app.platerecognizer.com → Snapshot Cloud → API Token.</span></div>
         <div class="f"><label for="ciVision">Chave do Google Cloud Vision</label><input id="ciVision" type="password" autocomplete="off" placeholder="Não cadastrada"><span class="hint" style="margin:0">console.cloud.google.com → ative a Cloud Vision API → Credenciais → Chave de API.</span></div>
@@ -1177,7 +1192,8 @@ footer ul a{display:inline-block;padding:7px 0}
           <div class="f full"><label for="lNome" id="lNomeLbl">Nome da loja *</label><input id="lNome" required placeholder="Ex.: Auto Center Sul"></div>
           <div class="f full"><label for="lResp">Responsável</label><input id="lResp" placeholder="Nome de quem vai usar o acesso"></div>
           <div class="f"><label for="lFone">WhatsApp *</label><input id="lFone" inputmode="tel" required placeholder="(41) 99999-0000"></div>
-          <div class="f"><label for="lCidade">Cidade/UF *</label><input id="lCidade" list="cidades" required placeholder="Curitiba/PR"></div>
+          <div class="f"><label for="lCidade">Cidade *</label><input id="lCidade" list="cidades" required placeholder="Pinhais"></div>
+          <div class="f"><label for="lUf">Estado *</label><select id="lUf" required><option value="">Escolha</option><option>PR</option><option>SC</option><option>RS</option><optgroup label="Outros estados"><option>AC</option><option>AL</option><option>AP</option><option>AM</option><option>BA</option><option>CE</option><option>DF</option><option>ES</option><option>GO</option><option>MA</option><option>MT</option><option>MS</option><option>MG</option><option>PA</option><option>PB</option><option>PE</option><option>PI</option><option>RJ</option><option>RN</option><option>RO</option><option>RR</option><option>SP</option><option>SE</option><option>TO</option></optgroup></select></div>
           <div class="f"><label for="lCnpj" id="lCnpjLbl">CNPJ</label><input id="lCnpj" inputmode="numeric" placeholder="00.000.000/0001-00"></div>
           <div class="f"><label for="lUser">Usuário de acesso</label><input id="lUser" autocapitalize="none" placeholder="Criado pelo nome"></div>
           <div class="f full"><label for="lObs">Anotações internas</label><textarea id="lObs" placeholder="Ex.: indicação do Carlos, plano mensal…"></textarea></div>
@@ -1232,6 +1248,7 @@ footer ul a{display:inline-block;padding:7px 0}
             <button type="button" class="btn-ghost vbtn" id="rFbBtn">Entrar com Facebook</button>
           </div>
         </div>
+        <label class="check termo"><input type="checkbox" id="rGarantia"> <span><b>Carro de repasse não tem garantia.</b> Estou ciente de que o carro é vendido no estado em que se encontra e que devo ver o carro e conferir a documentação e o laudo cautelar antes de fechar o negócio com a loja.</span></label>
         <label class="check"><input type="checkbox" id="rAceite"> <span>Entendo que o sinal é a comissão do Pátio Repasses, que a reserva vale depois da confirmação do Pix e que o restante do valor é negociado direto com a loja. Li a <a href="/privacidade.html" target="_blank" rel="noopener">política de privacidade</a>.</span></label>
         <button type="submit" class="btn btn-y" id="rEnviar">Quero reservar</button>
         <div class="msg" id="rMsg" role="status"></div>
@@ -1318,8 +1335,10 @@ footer ul a{display:inline-block;padding:7px 0}
     if(i.chaveCopia==='sim')c.push(['Chave cópia','ok']); else if(i.chaveCopia==='nao')c.push(['Sem chave cópia','']);
     if(i.manual==='sim')c.push(['Manual','ok']); else if(i.manual==='nao')c.push(['Sem manual','']);
     if(CAUT[i.cautelar])c.push(CAUT[i.cautelar]);
-    if(i.leilao==='nao')c.push(['Sem leilão','ok']); else if(i.leilao==='sim')c.push(['Passagem por leilão','warn']);
-    if(i.sinistro==='nao')c.push(['Sem sinistro','ok']); else if(i.sinistro==='pequena')c.push(['Sinistro pequena monta','warn']); else if(i.sinistro==='media')c.push(['Sinistro média monta','bad']);
+    if(i.leilao==='nao'&&i.sinistro==='nao')c.unshift(['✓ Sem leilão e sem sinistro','ok forte']);
+    else{ if(i.leilao==='nao')c.push(['Sem leilão','ok']); if(i.sinistro==='nao')c.push(['Sem sinistro','ok']); }
+    if(i.leilao==='sim')c.push(['Passagem por leilão','warn']);
+    if(i.sinistro==='pequena')c.push(['Sinistro pequena monta','warn']); else if(i.sinistro==='media')c.push(['Sinistro média monta','bad']);
     return c.length?`<div class="chips">${c.map(([t,k])=>`<span class="chip ${k}">${esc(t)}</span>`).join('')}</div>`:'';
   }
   const dataBR=d=>{const [y,m,dd]=String(d).split('-');return dd+'/'+m;};
@@ -1369,7 +1388,19 @@ footer ul a{display:inline-block;padding:7px 0}
   $('#ordem').addEventListener('change',e=>{ordem=e.target.value;renderVitrine();});
   $('#fLimpo').addEventListener('change',renderVitrine);
   $('#activeFilters').addEventListener('click',e=>{const k=e.target.dataset.clear;if(!k)return;
+    if(k==='limpo'){ $('#fLimpo').checked=false; renderVitrine(); return; }
     fil[k]=k==='max'?null:''; const map={marca:'#sMarca',modelo:'#sModelo',max:'#sMax',uf:'#sUf'}; $(map[k]).value=''; renderVitrine();});
+  // a busca fica no endereço (?marca=Fiat&max=50000&uf=SC): dá para mandar no WhatsApp e voltar nela
+  function buscaQuery(){ const q=new URLSearchParams();
+    if(fil.marca)q.set('marca',fil.marca); if(fil.modelo)q.set('modelo',fil.modelo); if(fil.max)q.set('max',fil.max); if(fil.uf)q.set('uf',fil.uf);
+    if($('#fLimpo').checked)q.set('limpo','1'); if(ordem!=='recentes')q.set('ordem',ordem); const t=q.toString(); return t?'?'+t:''; }
+  function lerBusca(){ const q=new URLSearchParams(location.search); if(![...q.keys()].length) return false;
+    fil.marca=q.get('marca')||''; fil.modelo=(q.get('modelo')||'').slice(0,40); fil.max=toInt(q.get('max')||'')||null; fil.uf=/^(PR|SC|RS)$/.test(q.get('uf')||'')?q.get('uf'):'';
+    $('#fLimpo').checked=q.get('limpo')==='1'; const o=q.get('ordem'); if(['menor','fipe','km'].includes(o)){ ordem=o; $('#ordem').value=o; }
+    $('#sModelo').value=fil.modelo; $('#sUf').value=fil.uf; if(fil.max&&[...$('#sMax').options].some(x=>+x.value===fil.max)) $('#sMax').value=String(fil.max);
+    return true; }
+  $('#vitrineGrid').addEventListener('click',e=>{ if(!e.target.closest('[data-limpar-tudo]')) return;
+    fil.marca='';fil.modelo='';fil.max=null;fil.uf=''; ['#sMarca','#sModelo','#sMax','#sUf'].forEach(s=>$(s).value=''); $('#fLimpo').checked=false; renderVitrine(); });
   function syncMarcaSelect(){
     const sel=$('#sMarca'), cur=sel.value||fil.marca;
     const marcas=[...new Set([...Object.keys(M),...items.map(i=>i.marca).filter(Boolean)])].sort((a,b)=>a.localeCompare(b,'pt-BR'));
@@ -1395,11 +1426,14 @@ footer ul a{display:inline-block;padding:7px 0}
     const by={menor:(a,b)=>(a.preco||1e12)-(b.preco||1e12),fipe:(a,b)=>(pctOff(b.preco,b.fipe)??-999)-(pctOff(a.preco,a.fipe)??-999),km:(a,b)=>(a.km??1e12)-(b.km??1e12)};
     if(by[ordem]) list.sort(by[ordem]);
     const af=[]; if(fil.marca)af.push(['marca',fil.marca]); if(fil.modelo)af.push(['modelo',fil.modelo]); if(fil.max)af.push(['max','Até '+brl(fil.max)]); if(fil.uf)af.push(['uf',fil.uf]);
-    $('#activeFilters').innerHTML=af.map(([k,v])=>`<button type="button" data-clear="${k}" aria-label="Remover filtro ${esc(v)}">${esc(v)} ✕</button>`).join('');
+    if($('#fLimpo').checked) af.push(['limpo','Sem leilão e sem sinistro']);
+    $('#activeFilters').innerHTML=af.map(([k,v])=>`<button type="button" data-clear="${k}" aria-label="Remover filtro ${esc(v)}">${esc(v)} ✕</button>`).join('')
+      +(af.length?`<a class="share-busca" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent('Repasses no Pátio: '+af.map(x=>x[1]).join(', ')+' '+location.origin+'/'+buscaQuery()+'#vitrine')}">Compartilhar esta busca</a>`:'');
+    if(loaded) try{ history.replaceState(null,'',location.pathname+buscaQuery()+location.hash); }catch(_){}
     $('#resCount').textContent=items.length?` ${list.length} ${list.length===1?'carro':'carros'}`:'';
     if(!loaded){g.innerHTML='';return;}
     if(!items.length){g.innerHTML=`<div class="empty"><h3>Ainda não há repasses anunciados</h3><p>Quando as lojas parceiras cadastrarem carros, eles aparecem aqui com preço, FIPE e contato.</p><a class="btn btn-y" href="#lojistas">Quero anunciar</a></div>`;return;}
-    if(!list.length){g.innerHTML=`<div class="empty"><h3>Nenhum carro encontrado</h3><p>Tente outra marca, aumente o preço ou remova algum filtro.</p></div>`;return;}
+    if(!list.length){g.innerHTML=`<div class="empty"><h3>Nenhum carro encontrado</h3><p>Tente outra marca, aumente o preço ou remova algum filtro. Entram carros novos todo dia.</p><button type="button" class="btn btn-y" data-limpar-tudo>Ver todos os ${items.length} carros</button></div>`;return;}
     g.classList.remove('anim-list'); void g.offsetWidth; g.classList.add('anim-list');
     g.innerHTML=list.map(i=>{
       const p=pctOff(i.preco,i.fipe), st=i.status||'disponivel';
@@ -1407,7 +1441,7 @@ footer ul a{display:inline-block;padding:7px 0}
       const specs=[i.ano,i.km!=null?i.km.toLocaleString('pt-BR')+' km':'',i.cambio,i.placaMasc?'Placa '+i.placaMasc:''].filter(Boolean).map(s=>`<span>${esc(s)}</span>`).join('');
       return `<article class="card">
         ${(i.fotos||[]).length
-          ?`<button type="button" class="photo tem" data-gal="${i.id}" aria-label="Ver ${i.fotos.length} fotos do ${esc(i.marca)} ${esc(i.modelo)}">${badge}<img class="cover" src="/api/fotos/${i.fotos[0]}?t=1" alt="${esc(i.marca)} ${esc(i.modelo)} ${esc(i.ano)}" loading="lazy"><span class="nfotos">${i.fotos.length} ${i.fotos.length===1?'foto':'fotos'}</span></button>`
+          ?`<button type="button" class="photo tem" data-gal="${i.id}" aria-label="Ver ${i.fotos.length} fotos do ${esc(i.marca)} ${esc(i.modelo)}">${badge}<img class="cover" src="/api/fotos/${i.fotos[0]}?t=1" alt="${esc(i.marca)} ${esc(i.modelo)} ${esc(i.ano)}" loading="lazy" width="560" height="420"><span class="nfotos">${i.fotos.length} ${i.fotos.length===1?'foto':'fotos'}</span></button>`
           :`<div class="photo">${badge}${CAR}<span class="nofoto">Sem foto</span></div>`}
         <div class="body">
           <h3>${i.link?`<a href="${esc(i.link)}">${esc(i.marca)} ${esc(i.modelo)}</a>`:`${esc(i.marca)} ${esc(i.modelo)}`}${i.versao?`<small>${esc(i.versao)}</small>`:''}</h3>
@@ -1424,7 +1458,8 @@ footer ul a{display:inline-block;padding:7px 0}
     const note=$('#loadNote');
     try{ items=await api('/api/repasses'); loaded=true; note.hidden=true; }
     catch(e){ loaded=true; note.hidden=false; note.textContent='Não foi possível carregar os repasses agora. Tente recarregar a página.'; }
-    syncMarcaSelect(); kpis(); renderVitrine();
+    const veioBusca=lerBusca(); syncMarcaSelect(); if(veioBusca) $('#sMarca').value=fil.marca; kpis(); renderVitrine();
+    if(veioBusca&&!location.hash.startsWith('#reservar=')) $('#vitrine').scrollIntoView();
     const m=location.hash.match(/^#reservar=([\w-]+)$/);
     if(m){ history.replaceState(null,'',location.pathname+'#vitrine'); const b=$(`#vitrineGrid [data-res="${m[1]}"]`);
       if(b){ b.closest('.card').scrollIntoView({block:'center'}); b.click(); } }
@@ -1573,16 +1608,17 @@ footer ul a{display:inline-block;padding:7px 0}
     const restante=i.precoLoja??Math.max(0,i.preco-t.valor);
     $('#resFee').innerHTML=`Sinal para reservar (comissão do Pátio)<strong>${brl(t.valor)}</strong>${t.promo?`<s>${brl(t.cheia)}</s> Promoção de lançamento até ${dataBR(t.promoAte)}.`:''}
       <div class="conta"><span>Valor do carro</span><b>${brl(i.preco)}</b><span>Sinal pago agora ao Pátio</span><b>− ${brl(t.valor)}</b><span>Restante pago direto à loja</span><b>${brl(restante)}</b></div>`;
-    $('#resStep1').hidden=false; $('#resStep2').hidden=true; $('#rMsg').textContent=''; $('#rAceite').checked=false; rVerifUI();
+    $('#resStep1').hidden=false; $('#resStep2').hidden=true; $('#rMsg').textContent=''; $('#rAceite').checked=false; $('#rGarantia').checked=false; rVerifUI();
     abrir('#resModal'); if(matchMedia('(hover:hover) and (pointer:fine)').matches) setTimeout(()=>$('#rNome').focus(),50);
   });
   $('#resForm').addEventListener('submit',async e=>{
     e.preventDefault(); const m=$('#rMsg'), b=$('#rEnviar');
-    const d={repasseId:resCarro&&resCarro.id,nome:$('#rNome').value.trim(),whatsapp:$('#rFone').value.trim(),documento:$('#rDoc').value.trim(),aceite:$('#rAceite').checked,telToken:rTel.token,fbToken:rFb&&rFb.token};
+    const d={repasseId:resCarro&&resCarro.id,nome:$('#rNome').value.trim(),whatsapp:$('#rFone').value.trim(),documento:$('#rDoc').value.trim(),aceite:$('#rAceite').checked,semGarantia:$('#rGarantia').checked,telToken:rTel.token,fbToken:rFb&&rFb.token};
     const v=cfg.verif||{};
     if(!d.nome||digits(d.whatsapp).length<10){m.className='msg err';m.textContent='Preencha seu nome e um WhatsApp com DDD.';return;}
     if(v.telefoneObrigatorio&&!(rTel.token&&rTel.fone===foneN(d.whatsapp))){m.className='msg err';m.textContent='Confirme seu WhatsApp com o código antes de reservar.';$('#rTelEnviar').focus();return;}
     if(v.facebookObrigatorio&&!rFb){m.className='msg err';m.textContent='Confirme com o Facebook antes de reservar.';return;}
+    if(!d.semGarantia){m.className='msg err';m.textContent='Marque a caixa confirmando que está ciente de que carro de repasse não tem garantia.';return;}
     if(!d.aceite){m.className='msg err';m.textContent='Marque a caixa confirmando que leu as condições do sinal.';return;}
     b.disabled=true;
     try{
@@ -1910,6 +1946,8 @@ footer ul a{display:inline-block;padding:7px 0}
     if(!r.placa)falta.push('placa'); if(!r.marca)falta.push('marca'); if(!r.modelo)falta.push('modelo'); if(!r.ano)falta.push('ano'); if(!r.preco)falta.push('preço');
     if(falta.length){msg('Preencha: '+falta.join(', ')+'.','err');return;}
     if(!placaOk(r.placa)){msg('Confira a placa: use o padrão ABC1D23 ou ABC1234.','err');return;}
+    if(fotos.some(f=>f.status==='enviando')){msg('Espere as fotos terminarem de enviar.','err');return;}
+    if(cfg.exigirFoto!==false&&!r.fotos.length){msg('Coloque pelo menos 1 foto do carro. Anúncio com foto vende muito mais.','err');$('#fotoDrop').scrollIntoView({behavior:'smooth',block:'center'});return;}
     calcFipe(); if(!margemAtual.ok){msg(margemAtual.erro||`O carro está fora da margem mínima: para FIPE ${margemAtual.faixa} precisa estar pelo menos ${margemAtual.min}% abaixo. Ajuste o valor ou confira a FIPE.`,'err');$('#margemBox').scrollIntoView({behavior:'smooth',block:'center'});return;}
     const btn=$('#btnSalvar'); btn.disabled=true;
     try{
@@ -1996,7 +2034,7 @@ footer ul a{display:inline-block;padding:7px 0}
         <h3>${esc(r.carro)} <span class="pill ${r.status}">${NOME[r.status]}</span></h3>
         <div class="pr">${brl(r.valor)}<small>sinal${r.promo?' · promoção':''}</small></div>
         <div class="specs"><span><b>${esc(r.codigo)}</b></span><span>Cliente: <b>${esc(r.nome)}</b></span><span>${esc(r.whatsapp)}</span>${r.documento?`<span>${esc(r.documento)}</span>`:''}<span>Loja: ${esc(r.loja)}</span><span>Placa ${esc(r.placa)}</span></div>
-        ${r.telefoneVerificado||r.facebook?`<div class="chips" style="grid-column:1/-1">${r.telefoneVerificado?'<span class="chip wa">✓ WhatsApp verificado</span>':''}${r.facebook?`<span class="chip fb">✓ Facebook: ${esc(r.facebook.nome)}</span>`:''}</div>`:''}
+        ${r.telefoneVerificado||r.facebook||r.termoSemGarantia?`<div class="chips" style="grid-column:1/-1">${r.telefoneVerificado?'<span class="chip wa">✓ WhatsApp verificado</span>':''}${r.facebook?`<span class="chip fb">✓ Facebook: ${esc(r.facebook.nome)}</span>`:''}${r.termoSemGarantia?`<span class="chip ok" title="${esc(r.termoSemGarantia.texto)}">✓ Aceitou termo sem garantia em ${new Date(r.termoSemGarantia.aceitoEm).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})}</span>`:''}</div>`:''}
         <div class="meta"><div>${r.status==='pago'?'Pago em':'Pedido em'} ${quando}</div><div class="actions">${acoes}</div></div>
       </article>`;
     }).join('');
@@ -2110,7 +2148,7 @@ footer ul a{display:inline-block;padding:7px 0}
     $('#cvUrl').value=c.verifWhatsUrl||''; $('#cvMsg').value=c.verifMensagem||''; $('#cvExigeTel').checked=c.exigirTelefoneReserva!==false;
     $('#cfbId').value=c.fbAppId||''; $('#cfbSec').value=''; $('#cfbSec').placeholder=c.tem_fbAppSecret?'Salva ('+c.fbAppSecret+'). Digite só para trocar':'Não cadastrada';
     $('#cfbRet').value=c.fbRetorno||''; $('#cvExigeFb').checked=!!c.exigirFacebookReserva;
-    $('#ciAtivo').checked=c.fotoIaAtivo!==false;
+    $('#ciAtivo').checked=c.fotoIaAtivo!==false; $('#cfExigeFoto').checked=c.exigirFoto!==false;
     $('#ciPlate').value=''; $('#ciPlate').placeholder=c.tem_plateRecToken?'Salvo ('+c.plateRecToken+'). Digite só para trocar':'Não cadastrado';
     $('#ciVision').value=''; $('#ciVision').placeholder=c.tem_visionKey?'Salva ('+c.visionKey+'). Digite só para trocar':'Não cadastrada';
     $('#cmAtivo').checked=c.margensAtivo!==false; $('#cmBase').value=c.margemBase||'vitrine'; renderFaixas(c.margens||[]);
@@ -2140,7 +2178,7 @@ footer ul a{display:inline-block;padding:7px 0}
     Object.assign(d,{margensAtivo:$('#cmAtivo').checked,margemBase:$('#cmBase').value,margens:fx.lista});
     if($('#cvBearer').value.trim()) d.verifBearer=$('#cvBearer').value.trim();
     if($('#cfbSec').value.trim()) d.fbAppSecret=$('#cfbSec').value.trim();
-    d.fotoIaAtivo=$('#ciAtivo').checked;
+    d.fotoIaAtivo=$('#ciAtivo').checked; d.exigirFoto=$('#cfExigeFoto').checked;
     if($('#ciPlate').value.trim()) d.plateRecToken=$('#ciPlate').value.trim();
     if($('#ciVision').value.trim()) d.visionKey=$('#ciVision').value.trim();
     if(d.verifMensagem&&!d.verifMensagem.includes('{codigo}')){ m.className='msg err'; m.textContent='A mensagem do código precisa ter {codigo}.'; return; }
@@ -2208,7 +2246,8 @@ footer ul a{display:inline-block;padding:7px 0}
     $('#lNome').placeholder=pf?'Ex.: João da Silva':'Ex.: Auto Center Sul';
     $('#lCnpjLbl').textContent=pf?'CPF':'CNPJ'; $('#lCnpj').placeholder=pf?'000.000.000-00':'00.000.000/0001-00'; }
   $('#lMod').addEventListener('change',modUI);
-  function lLer(){return{modalidade:$('#lMod').value,nome:$('#lNome').value.trim(),responsavel:$('#lResp').value.trim(),whatsapp:$('#lFone').value.trim(),cidade:$('#lCidade').value.trim(),cnpj:$('#lCnpj').value.trim(),usuario:$('#lUser').value.trim(),obs:$('#lObs').value.trim()};}
+  $('#lCidade').addEventListener('change',e=>{ const m=e.target.value.match(/^(.*?)[\s/,-]+([A-Za-z]{2})$/); if(m&&[...$('#lUf').options].some(o=>o.value===m[2].toUpperCase())){ e.target.value=m[1].trim(); $('#lUf').value=m[2].toUpperCase(); } });
+  function lLer(){return{modalidade:$('#lMod').value,nome:$('#lNome').value.trim(),responsavel:$('#lResp').value.trim(),whatsapp:$('#lFone').value.trim(),cidade:$('#lCidade').value.trim(),uf:$('#lUf').value,cnpj:$('#lCnpj').value.trim(),usuario:$('#lUser').value.trim(),obs:$('#lObs').value.trim()};}
   function lLimpar(){$('#lForm').reset();setTimeout(modUI);lEditId=null;$('#lFormTitle').textContent='Cadastrar lojista';$('#lSalvar').textContent='Cadastrar lojista';$('#lCancelar').hidden=true;$('#lUser').placeholder='Criado pelo nome';}
   $('#lCancelar').addEventListener('click',()=>{lLimpar();lMsg('');});
   function mostrarCred(l,senha,nova){
@@ -2225,7 +2264,7 @@ footer ul a{display:inline-block;padding:7px 0}
   }
   $('#lForm').addEventListener('submit',async e=>{
     e.preventDefault(); const d=lLer(), falta=[];
-    if(!d.nome)falta.push('nome da loja'); if(!d.whatsapp)falta.push('WhatsApp'); if(!d.cidade)falta.push('cidade');
+    if(!d.nome)falta.push('nome da loja'); if(!d.whatsapp)falta.push('WhatsApp'); if(!d.cidade)falta.push('cidade'); if(!d.uf)falta.push('estado');
     if(falta.length){lMsg('Preencha: '+falta.join(', ')+'.','err');return;}
     const b=$('#lSalvar'); b.disabled=true;
     try{
@@ -2247,7 +2286,7 @@ footer ul a{display:inline-block;padding:7px 0}
         <h3>${esc(l.nome)} <span class="pill ${l.ativo?'ativo':'inativo'}">${l.ativo?'Ativo':'Desativado'}</span><span class="pill equipe">${MOD_NOME[l.modalidade]||'Lojista'}</span></h3>
         <div class="pr">${l.carros}<small>${l.carros===1?'carro anunciado':'carros anunciados'}</small></div>
         <div class="chips" style="grid-column:1/-1">${l.telefoneVerificado?'<span class="chip wa">✓ WhatsApp verificado</span>':'<span class="chip">WhatsApp não verificado</span>'}${l.facebook?`<span class="chip fb">✓ Facebook: ${esc(l.facebook.nome)}</span>`:'<span class="chip">Facebook não conectado</span>'}</div>
-        <div class="specs"><span>Usuário: <b>${esc(l.usuario)}</b></span>${l.responsavel?`<span>${esc(l.responsavel)}</span>`:''}<span>${esc(l.cidade)}</span><span>${esc(l.whatsapp)}</span>${l.cnpj?`<span>${l.modalidade==='repassador_pf'?'CPF':'CNPJ'} ${esc(l.cnpj)}</span>`:''}</div>
+        <div class="specs"><span>Usuário: <b>${esc(l.usuario)}</b></span>${l.responsavel?`<span>${esc(l.responsavel)}</span>`:''}<span>${esc(l.cidade)}</span>${l.uf||/\/[A-Z]{2}$/.test(l.cidade||'')?'':'<span class="chip bad">Falta o estado: edite a loja</span>'}<span>${esc(l.whatsapp)}</span>${l.cnpj?`<span>${l.modalidade==='repassador_pf'?'CPF':'CNPJ'} ${esc(l.cnpj)}</span>`:''}</div>
         ${l.obs?`<p class="obs">${esc(l.obs)}</p>`:''}
         <div class="meta"><div>Desde ${new Date(l.criadoEm).toLocaleDateString('pt-BR')}</div>
           <div class="actions">
@@ -2260,7 +2299,7 @@ footer ul a{display:inline-block;padding:7px 0}
   $('#lRows').addEventListener('click',async e=>{
     const t=e.target;
     if(t.dataset.led){const l=lojistas.find(x=>x.id===t.dataset.led);if(!l)return;lEditId=l.id;
-      $('#lMod').value=l.modalidade||'lojista';modUI();$('#lNome').value=l.nome||'';$('#lResp').value=l.responsavel||'';$('#lFone').value=l.whatsapp||'';$('#lCidade').value=l.cidade||'';$('#lCnpj').value=l.cnpj||'';$('#lUser').value=l.usuario||'';$('#lObs').value=l.obs||'';
+      $('#lMod').value=l.modalidade||'lojista';modUI();$('#lNome').value=l.nome||'';$('#lResp').value=l.responsavel||'';$('#lFone').value=l.whatsapp||'';{ const m=String(l.cidade||'').match(/^(.*?)[\s/,-]+([A-Za-z]{2})$/); $('#lCidade').value=m?m[1].trim():(l.cidade||''); $('#lUf').value=(l.uf||(m?m[2].toUpperCase():''))||''; }$('#lCnpj').value=l.cnpj||'';$('#lUser').value=l.usuario||'';$('#lObs').value=l.obs||'';
       $('#lFormTitle').textContent='Editar lojista';$('#lSalvar').textContent='Salvar alterações';$('#lCancelar').hidden=false;lMsg('');$('#lForm').scrollIntoView({behavior:'smooth'});}
     if(t.dataset.lsenha){lConfirm=t.dataset.lsenha;renderLojistas();}
     if(t.hasAttribute('data-lno')){lConfirm=null;renderLojistas();}
